@@ -990,6 +990,10 @@
                 "id": {
                   "codecId": "sql/varchar@1",
                   "dataType": "mysql/varchar",
+                  "default": {
+                    "expression": "(UUID())",
+                    "kind": "function"
+                  },
                   "nullable": false,
                   "typeParams": {
                     "length": 191
@@ -1129,6 +1133,10 @@
                 "id": {
                   "codecId": "sql/varchar@1",
                   "dataType": "mysql/varchar",
+                  "default": {
+                    "expression": "(UUID())",
+                    "kind": "function"
+                  },
                   "nullable": false,
                   "typeParams": {
                     "length": 191
@@ -1193,6 +1201,10 @@
                 "id": {
                   "codecId": "sql/varchar@1",
                   "dataType": "mysql/varchar",
+                  "default": {
+                    "expression": "(UUID())",
+                    "kind": "function"
+                  },
                   "nullable": false,
                   "typeParams": {
                     "length": 191
@@ -1245,6 +1257,10 @@
                 "id": {
                   "codecId": "sql/varchar@1",
                   "dataType": "mysql/varchar",
+                  "default": {
+                    "expression": "(UUID())",
+                    "kind": "function"
+                  },
                   "nullable": false,
                   "typeParams": {
                     "length": 191
@@ -1387,6 +1403,10 @@
                 "id": {
                   "codecId": "sql/varchar@1",
                   "dataType": "mysql/varchar",
+                  "default": {
+                    "expression": "(UUID())",
+                    "kind": "function"
+                  },
                   "nullable": false,
                   "typeParams": {
                     "length": 191
@@ -1549,6 +1569,10 @@
                 "id": {
                   "codecId": "sql/varchar@1",
                   "dataType": "mysql/varchar",
+                  "default": {
+                    "expression": "(UUID())",
+                    "kind": "function"
+                  },
                   "nullable": false,
                   "typeParams": {
                     "length": 191
@@ -1632,6 +1656,10 @@
                 "id": {
                   "codecId": "sql/varchar@1",
                   "dataType": "mysql/varchar",
+                  "default": {
+                    "expression": "(UUID())",
+                    "kind": "function"
+                  },
                   "nullable": false,
                   "typeParams": {
                     "length": 191
@@ -1737,23 +1765,12 @@
         "id": "__unbound__"
       }
     },
-    "storageHash": "bc7091c5a2fde2fe2131e1a1c1cfe59f0290de973e09413e86da4953021d4ff1"
+    "storageHash": "b1461ce4c88d67aef9267714ba39496d2ae36bcebf546b0835caee66e91acdc8"
   },
   "execution": {
-    "executionHash": "abf3a2b7261ef865a77ac44425a013d5d8f2df422f01b9ec402bd2b231f60d88",
+    "executionHash": "c4024d284a5b3177d702bb2cc62b54cac7c4cc601385139405c8ed9e9d21dbd3",
     "mutations": {
       "defaults": [
-        {
-          "onCreate": {
-            "id": "cuid2",
-            "kind": "generator"
-          },
-          "ref": {
-            "entry": "Availability",
-            "field": "id",
-            "namespace": "__unbound__"
-          }
-        },
         {
           "onCreate": {
             "id": "timestampNow",
@@ -1766,72 +1783,6 @@
           "ref": {
             "entry": "Availability",
             "field": "updatedAt",
-            "namespace": "__unbound__"
-          }
-        },
-        {
-          "onCreate": {
-            "id": "cuid2",
-            "kind": "generator"
-          },
-          "ref": {
-            "entry": "EventItem",
-            "field": "id",
-            "namespace": "__unbound__"
-          }
-        },
-        {
-          "onCreate": {
-            "id": "cuid2",
-            "kind": "generator"
-          },
-          "ref": {
-            "entry": "JoinInquiry",
-            "field": "id",
-            "namespace": "__unbound__"
-          }
-        },
-        {
-          "onCreate": {
-            "id": "cuid2",
-            "kind": "generator"
-          },
-          "ref": {
-            "entry": "Match",
-            "field": "id",
-            "namespace": "__unbound__"
-          }
-        },
-        {
-          "onCreate": {
-            "id": "cuid2",
-            "kind": "generator"
-          },
-          "ref": {
-            "entry": "PlayerMatchStat",
-            "field": "id",
-            "namespace": "__unbound__"
-          }
-        },
-        {
-          "onCreate": {
-            "id": "cuid2",
-            "kind": "generator"
-          },
-          "ref": {
-            "entry": "Team",
-            "field": "id",
-            "namespace": "__unbound__"
-          }
-        },
-        {
-          "onCreate": {
-            "id": "cuid2",
-            "kind": "generator"
-          },
-          "ref": {
-            "entry": "User",
-            "field": "id",
             "namespace": "__unbound__"
           }
         }

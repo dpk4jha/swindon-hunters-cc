@@ -16,9 +16,9 @@ import type {
 } from '@prisma/orm-mysql/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'bc7091c5a2fde2fe2131e1a1c1cfe59f0290de973e09413e86da4953021d4ff1'>;
+  StorageHashBase<'b1461ce4c88d67aef9267714ba39496d2ae36bcebf546b0835caee66e91acdc8'>;
 export type ExecutionHash =
-  ExecutionHashBase<'abf3a2b7261ef865a77ac44425a013d5d8f2df422f01b9ec402bd2b231f60d88'>;
+  ExecutionHashBase<'c4024d284a5b3177d702bb2cc62b54cac7c4cc601385139405c8ed9e9d21dbd3'>;
 export type ProfileHash =
   ProfileHashBase<'adf9a7d1ec19c7b3c090b80fefba76800b8721e2cb7680597f29db968c15ce4f'>;
 
@@ -377,6 +377,7 @@ type ContractBase = Omit<
                   readonly dataType: 'mysql/varchar';
                   readonly codecId: 'sql/varchar@1';
                   readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: '(UUID())' };
                   readonly typeParams: { readonly length: 191 };
                   readonly many: false;
                 };
@@ -475,6 +476,7 @@ type ContractBase = Omit<
                   readonly dataType: 'mysql/varchar';
                   readonly codecId: 'sql/varchar@1';
                   readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: '(UUID())' };
                   readonly typeParams: { readonly length: 191 };
                   readonly many: false;
                 };
@@ -526,6 +528,7 @@ type ContractBase = Omit<
                   readonly dataType: 'mysql/varchar';
                   readonly codecId: 'sql/varchar@1';
                   readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: '(UUID())' };
                   readonly typeParams: { readonly length: 191 };
                   readonly many: false;
                 };
@@ -569,6 +572,7 @@ type ContractBase = Omit<
                   readonly dataType: 'mysql/varchar';
                   readonly codecId: 'sql/varchar@1';
                   readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: '(UUID())' };
                   readonly typeParams: { readonly length: 191 };
                   readonly many: false;
                 };
@@ -686,6 +690,7 @@ type ContractBase = Omit<
                   readonly dataType: 'mysql/varchar';
                   readonly codecId: 'sql/varchar@1';
                   readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: '(UUID())' };
                   readonly typeParams: { readonly length: 191 };
                   readonly many: false;
                 };
@@ -817,6 +822,7 @@ type ContractBase = Omit<
                   readonly dataType: 'mysql/varchar';
                   readonly codecId: 'sql/varchar@1';
                   readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: '(UUID())' };
                   readonly typeParams: { readonly length: 191 };
                   readonly many: false;
                 };
@@ -878,6 +884,7 @@ type ContractBase = Omit<
                   readonly dataType: 'mysql/varchar';
                   readonly codecId: 'sql/varchar@1';
                   readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: '(UUID())' };
                   readonly typeParams: { readonly length: 191 };
                   readonly many: false;
                 };
@@ -1649,67 +1656,11 @@ type ContractBase = Omit<
     readonly mutations: {
       readonly defaults: readonly [
         {
-          readonly onCreate: { readonly id: 'cuid2'; readonly kind: 'generator' };
-          readonly ref: {
-            readonly entry: 'Availability';
-            readonly field: 'id';
-            readonly namespace: '__unbound__';
-          };
-        },
-        {
           readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly ref: {
             readonly entry: 'Availability';
             readonly field: 'updatedAt';
-            readonly namespace: '__unbound__';
-          };
-        },
-        {
-          readonly onCreate: { readonly id: 'cuid2'; readonly kind: 'generator' };
-          readonly ref: {
-            readonly entry: 'EventItem';
-            readonly field: 'id';
-            readonly namespace: '__unbound__';
-          };
-        },
-        {
-          readonly onCreate: { readonly id: 'cuid2'; readonly kind: 'generator' };
-          readonly ref: {
-            readonly entry: 'JoinInquiry';
-            readonly field: 'id';
-            readonly namespace: '__unbound__';
-          };
-        },
-        {
-          readonly onCreate: { readonly id: 'cuid2'; readonly kind: 'generator' };
-          readonly ref: {
-            readonly entry: 'Match';
-            readonly field: 'id';
-            readonly namespace: '__unbound__';
-          };
-        },
-        {
-          readonly onCreate: { readonly id: 'cuid2'; readonly kind: 'generator' };
-          readonly ref: {
-            readonly entry: 'PlayerMatchStat';
-            readonly field: 'id';
-            readonly namespace: '__unbound__';
-          };
-        },
-        {
-          readonly onCreate: { readonly id: 'cuid2'; readonly kind: 'generator' };
-          readonly ref: {
-            readonly entry: 'Team';
-            readonly field: 'id';
-            readonly namespace: '__unbound__';
-          };
-        },
-        {
-          readonly onCreate: { readonly id: 'cuid2'; readonly kind: 'generator' };
-          readonly ref: {
-            readonly entry: 'User';
-            readonly field: 'id';
             readonly namespace: '__unbound__';
           };
         },

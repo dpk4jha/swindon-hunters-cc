@@ -18,7 +18,7 @@ enum VenueType {
 }
 
 model User {
-  id             String            @id @onCreate(cuid(2))
+  id             String            @id @default(sql`(UUID())`)
   email          String            @unique
   name           String
   passwordHash   String
@@ -34,7 +34,7 @@ model User {
 }
 
 model Team {
-  id           String  @id @onCreate(cuid(2))
+  id           String  @id @default(sql`(UUID())`)
   name         String  @unique
   slug         String  @unique
   divisionName String
@@ -43,7 +43,7 @@ model Team {
 }
 
 model Match {
-  id          String            @id @onCreate(cuid(2))
+  id          String            @id @default(sql`(UUID())`)
   matchDate   DateTime
   teamId      String
   team        Team              @relation(fields: [teamId], references: [id])
@@ -59,7 +59,7 @@ model Match {
 }
 
 model Availability {
-  id        String             @id @onCreate(cuid(2))
+  id        String             @id @default(sql`(UUID())`)
   matchDate DateTime
   userId    String
   user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -71,7 +71,7 @@ model Availability {
 }
 
 model PlayerMatchStat {
-  id           String  @id @onCreate(cuid(2))
+  id           String  @id @default(sql`(UUID())`)
   matchId      String
   match        Match   @relation(fields: [matchId], references: [id], onDelete: Cascade)
   userId       String
@@ -88,7 +88,7 @@ model PlayerMatchStat {
 }
 
 model EventItem {
-  id          String   @id @onCreate(cuid(2))
+  id          String   @id @default(sql`(UUID())`)
   title       String
   eventDate   DateTime
   location    String?
@@ -97,7 +97,7 @@ model EventItem {
 }
 
 model JoinInquiry {
-  id          String   @id @onCreate(cuid(2))
+  id          String   @id @default(sql`(UUID())`)
   name        String
   email       String
   phone       String?
