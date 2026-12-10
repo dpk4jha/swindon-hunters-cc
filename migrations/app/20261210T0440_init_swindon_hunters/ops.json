@@ -1,0 +1,716 @@
+[
+  {
+    "id": "table.Availability",
+    "label": "Create table Availability",
+    "summary": "Creates table Availability with its columns, primary key and unique constraints",
+    "operationClass": "additive",
+    "target": {
+      "id": "mysql",
+      "details": {
+        "objectType": "table",
+        "name": "Availability"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Availability\" does not exist",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) = 0 AS result",
+        "params": [
+          "Availability"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Availability\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Availability\"",
+        "sql": "CREATE TABLE `Availability` (\n  `id` varchar(191) NOT NULL,\n  `matchDate` datetime(3) NOT NULL,\n  `note` varchar(191),\n  `status` enum('AVAILABLE','MAYBE','UNAVAILABLE') NOT NULL DEFAULT 'AVAILABLE',\n  `updatedAt` datetime(3) NOT NULL,\n  `userId` varchar(191) NOT NULL,\n  PRIMARY KEY (`id`),\n  CONSTRAINT `Availability_matchDate_userId_key` UNIQUE (`matchDate`, `userId`)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Availability\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) > 0 AS result",
+        "params": [
+          "Availability"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Availability\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.EventItem",
+    "label": "Create table EventItem",
+    "summary": "Creates table EventItem with its columns, primary key and unique constraints",
+    "operationClass": "additive",
+    "target": {
+      "id": "mysql",
+      "details": {
+        "objectType": "table",
+        "name": "EventItem"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"EventItem\" does not exist",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) = 0 AS result",
+        "params": [
+          "EventItem"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"EventItem\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"EventItem\"",
+        "sql": "CREATE TABLE `EventItem` (\n  `createdAt` datetime(3) NOT NULL DEFAULT (CURRENT_TIMESTAMP(3)),\n  `description` varchar(191),\n  `eventDate` datetime(3) NOT NULL,\n  `id` varchar(191) NOT NULL,\n  `location` varchar(191),\n  `title` varchar(191) NOT NULL,\n  PRIMARY KEY (`id`)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"EventItem\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) > 0 AS result",
+        "params": [
+          "EventItem"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"EventItem\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.JoinInquiry",
+    "label": "Create table JoinInquiry",
+    "summary": "Creates table JoinInquiry with its columns, primary key and unique constraints",
+    "operationClass": "additive",
+    "target": {
+      "id": "mysql",
+      "details": {
+        "objectType": "table",
+        "name": "JoinInquiry"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"JoinInquiry\" does not exist",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) = 0 AS result",
+        "params": [
+          "JoinInquiry"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"JoinInquiry\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"JoinInquiry\"",
+        "sql": "CREATE TABLE `JoinInquiry` (\n  `createdAt` datetime(3) NOT NULL DEFAULT (CURRENT_TIMESTAMP(3)),\n  `email` varchar(191) NOT NULL,\n  `experience` varchar(191),\n  `id` varchar(191) NOT NULL,\n  `name` varchar(191) NOT NULL,\n  `phone` varchar(191),\n  `playingRole` varchar(191),\n  PRIMARY KEY (`id`)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"JoinInquiry\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) > 0 AS result",
+        "params": [
+          "JoinInquiry"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"JoinInquiry\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Match",
+    "label": "Create table Match",
+    "summary": "Creates table Match with its columns, primary key and unique constraints",
+    "operationClass": "additive",
+    "target": {
+      "id": "mysql",
+      "details": {
+        "objectType": "table",
+        "name": "Match"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Match\" does not exist",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) = 0 AS result",
+        "params": [
+          "Match"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Match\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Match\"",
+        "sql": "CREATE TABLE `Match` (\n  `groundName` varchar(191),\n  `id` varchar(191) NOT NULL,\n  `matchDate` datetime(3) NOT NULL,\n  `matchReport` varchar(191),\n  `opponent` varchar(191) NOT NULL,\n  `published` tinyint(1) NOT NULL DEFAULT 0,\n  `resultText` varchar(191),\n  `squadJson` json,\n  `teamId` varchar(191) NOT NULL,\n  `venue` enum('HOME','AWAY') NOT NULL DEFAULT 'HOME',\n  PRIMARY KEY (`id`)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Match\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) > 0 AS result",
+        "params": [
+          "Match"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Match\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.PlayerMatchStat",
+    "label": "Create table PlayerMatchStat",
+    "summary": "Creates table PlayerMatchStat with its columns, primary key and unique constraints",
+    "operationClass": "additive",
+    "target": {
+      "id": "mysql",
+      "details": {
+        "objectType": "table",
+        "name": "PlayerMatchStat"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"PlayerMatchStat\" does not exist",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) = 0 AS result",
+        "params": [
+          "PlayerMatchStat"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"PlayerMatchStat\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"PlayerMatchStat\"",
+        "sql": "CREATE TABLE `PlayerMatchStat` (\n  `ballsFaced` int NOT NULL DEFAULT 0,\n  `catches` int NOT NULL DEFAULT 0,\n  `id` varchar(191) NOT NULL,\n  `matchId` varchar(191) NOT NULL,\n  `notOut` tinyint(1) NOT NULL DEFAULT 0,\n  `oversBowled` double NOT NULL DEFAULT 0,\n  `runsConceded` int NOT NULL DEFAULT 0,\n  `runsScored` int NOT NULL DEFAULT 0,\n  `userId` varchar(191) NOT NULL,\n  `wicketsTaken` int NOT NULL DEFAULT 0,\n  PRIMARY KEY (`id`),\n  CONSTRAINT `PlayerMatchStat_matchId_userId_key` UNIQUE (`matchId`, `userId`)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"PlayerMatchStat\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) > 0 AS result",
+        "params": [
+          "PlayerMatchStat"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"PlayerMatchStat\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Team",
+    "label": "Create table Team",
+    "summary": "Creates table Team with its columns, primary key and unique constraints",
+    "operationClass": "additive",
+    "target": {
+      "id": "mysql",
+      "details": {
+        "objectType": "table",
+        "name": "Team"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Team\" does not exist",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) = 0 AS result",
+        "params": [
+          "Team"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Team\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Team\"",
+        "sql": "CREATE TABLE `Team` (\n  `description` varchar(191),\n  `divisionName` varchar(191) NOT NULL,\n  `id` varchar(191) NOT NULL,\n  `name` varchar(191) NOT NULL,\n  `slug` varchar(191) NOT NULL,\n  PRIMARY KEY (`id`),\n  CONSTRAINT `Team_name_key` UNIQUE (`name`),\n  CONSTRAINT `Team_slug_key` UNIQUE (`slug`)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Team\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) > 0 AS result",
+        "params": [
+          "Team"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Team\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.User",
+    "label": "Create table User",
+    "summary": "Creates table User with its columns, primary key and unique constraints",
+    "operationClass": "additive",
+    "target": {
+      "id": "mysql",
+      "details": {
+        "objectType": "table",
+        "name": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"User\" does not exist",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) = 0 AS result",
+        "params": [
+          "User"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"User\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"User\"",
+        "sql": "CREATE TABLE `User` (\n  `battingStyle` varchar(191),\n  `bowlingStyle` varchar(191),\n  `createdAt` datetime(3) NOT NULL DEFAULT (CURRENT_TIMESTAMP(3)),\n  `email` varchar(191) NOT NULL,\n  `id` varchar(191) NOT NULL,\n  `name` varchar(191) NOT NULL,\n  `passwordHash` varchar(191) NOT NULL,\n  `playingRole` varchar(191),\n  `primaryTeam` varchar(191),\n  `role` enum('PLAYER','CAPTAIN','ADMIN') NOT NULL DEFAULT 'PLAYER',\n  PRIMARY KEY (`id`),\n  CONSTRAINT `User_email_key` UNIQUE (`email`)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"User\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?) > 0 AS result",
+        "params": [
+          "User"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"User\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.Availability.Availability_userId_idx_a489d58a",
+    "label": "Create index Availability_userId_idx_a489d58a on Availability",
+    "summary": "Creates index Availability_userId_idx_a489d58a on Availability",
+    "operationClass": "additive",
+    "target": {
+      "id": "mysql",
+      "details": {
+        "objectType": "index",
+        "name": "Availability_userId_idx_a489d58a",
+        "table": "Availability"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Availability_userId_idx_a489d58a\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "Availability",
+          "Availability_userId_idx_a489d58a"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Availability_userId_idx_a489d58a\" on \"Availability\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Availability_userId_idx_a489d58a\"",
+        "sql": "CREATE INDEX `Availability_userId_idx_a489d58a` ON `Availability` (`userId`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Availability_userId_idx_a489d58a\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "Availability",
+          "Availability_userId_idx_a489d58a"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"Availability_userId_idx_a489d58a\" on \"Availability\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.Match.Match_teamId_idx_f2b72ab3",
+    "label": "Create index Match_teamId_idx_f2b72ab3 on Match",
+    "summary": "Creates index Match_teamId_idx_f2b72ab3 on Match",
+    "operationClass": "additive",
+    "target": {
+      "id": "mysql",
+      "details": {
+        "objectType": "index",
+        "name": "Match_teamId_idx_f2b72ab3",
+        "table": "Match"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Match_teamId_idx_f2b72ab3\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "Match",
+          "Match_teamId_idx_f2b72ab3"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Match_teamId_idx_f2b72ab3\" on \"Match\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Match_teamId_idx_f2b72ab3\"",
+        "sql": "CREATE INDEX `Match_teamId_idx_f2b72ab3` ON `Match` (`teamId`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Match_teamId_idx_f2b72ab3\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "Match",
+          "Match_teamId_idx_f2b72ab3"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"Match_teamId_idx_f2b72ab3\" on \"Match\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.PlayerMatchStat.PlayerMatchStat_matchId_idx_4caf5ecc",
+    "label": "Create index PlayerMatchStat_matchId_idx_4caf5ecc on PlayerMatchStat",
+    "summary": "Creates index PlayerMatchStat_matchId_idx_4caf5ecc on PlayerMatchStat",
+    "operationClass": "additive",
+    "target": {
+      "id": "mysql",
+      "details": {
+        "objectType": "index",
+        "name": "PlayerMatchStat_matchId_idx_4caf5ecc",
+        "table": "PlayerMatchStat"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"PlayerMatchStat_matchId_idx_4caf5ecc\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "PlayerMatchStat",
+          "PlayerMatchStat_matchId_idx_4caf5ecc"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"PlayerMatchStat_matchId_idx_4caf5ecc\" on \"PlayerMatchStat\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"PlayerMatchStat_matchId_idx_4caf5ecc\"",
+        "sql": "CREATE INDEX `PlayerMatchStat_matchId_idx_4caf5ecc` ON `PlayerMatchStat` (`matchId`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"PlayerMatchStat_matchId_idx_4caf5ecc\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "PlayerMatchStat",
+          "PlayerMatchStat_matchId_idx_4caf5ecc"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"PlayerMatchStat_matchId_idx_4caf5ecc\" on \"PlayerMatchStat\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.PlayerMatchStat.PlayerMatchStat_userId_idx_a489d58a",
+    "label": "Create index PlayerMatchStat_userId_idx_a489d58a on PlayerMatchStat",
+    "summary": "Creates index PlayerMatchStat_userId_idx_a489d58a on PlayerMatchStat",
+    "operationClass": "additive",
+    "target": {
+      "id": "mysql",
+      "details": {
+        "objectType": "index",
+        "name": "PlayerMatchStat_userId_idx_a489d58a",
+        "table": "PlayerMatchStat"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"PlayerMatchStat_userId_idx_a489d58a\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) = 0 AS result",
+        "params": [
+          "PlayerMatchStat",
+          "PlayerMatchStat_userId_idx_a489d58a"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"PlayerMatchStat_userId_idx_a489d58a\" on \"PlayerMatchStat\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"PlayerMatchStat_userId_idx_a489d58a\"",
+        "sql": "CREATE INDEX `PlayerMatchStat_userId_idx_a489d58a` ON `PlayerMatchStat` (`userId`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"PlayerMatchStat_userId_idx_a489d58a\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?) > 0 AS result",
+        "params": [
+          "PlayerMatchStat",
+          "PlayerMatchStat_userId_idx_a489d58a"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "index \"PlayerMatchStat_userId_idx_a489d58a\" on \"PlayerMatchStat\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Availability.Availability_userId_fkey",
+    "label": "Add foreign key Availability_userId_fkey on Availability",
+    "summary": "Adds foreign key Availability_userId_fkey on Availability referencing User",
+    "operationClass": "additive",
+    "target": {
+      "id": "mysql",
+      "details": {
+        "objectType": "foreignKey",
+        "name": "Availability_userId_fkey",
+        "table": "Availability"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure foreign key \"Availability_userId_fkey\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) = 0 AS result",
+        "params": [
+          "Availability",
+          "Availability_userId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "foreign key \"Availability_userId_fkey\" on \"Availability\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add foreign key \"Availability_userId_fkey\"",
+        "sql": "ALTER TABLE `Availability` ADD CONSTRAINT `Availability_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User` (`id`) ON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify foreign key \"Availability_userId_fkey\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) > 0 AS result",
+        "params": [
+          "Availability",
+          "Availability_userId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "foreign key \"Availability_userId_fkey\" on \"Availability\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Match.Match_teamId_fkey",
+    "label": "Add foreign key Match_teamId_fkey on Match",
+    "summary": "Adds foreign key Match_teamId_fkey on Match referencing Team",
+    "operationClass": "additive",
+    "target": {
+      "id": "mysql",
+      "details": {
+        "objectType": "foreignKey",
+        "name": "Match_teamId_fkey",
+        "table": "Match"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure foreign key \"Match_teamId_fkey\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) = 0 AS result",
+        "params": [
+          "Match",
+          "Match_teamId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "foreign key \"Match_teamId_fkey\" on \"Match\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add foreign key \"Match_teamId_fkey\"",
+        "sql": "ALTER TABLE `Match` ADD CONSTRAINT `Match_teamId_fkey` FOREIGN KEY (`teamId`) REFERENCES `Team` (`id`)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify foreign key \"Match_teamId_fkey\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) > 0 AS result",
+        "params": [
+          "Match",
+          "Match_teamId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "foreign key \"Match_teamId_fkey\" on \"Match\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.PlayerMatchStat.PlayerMatchStat_matchId_fkey",
+    "label": "Add foreign key PlayerMatchStat_matchId_fkey on PlayerMatchStat",
+    "summary": "Adds foreign key PlayerMatchStat_matchId_fkey on PlayerMatchStat referencing Match",
+    "operationClass": "additive",
+    "target": {
+      "id": "mysql",
+      "details": {
+        "objectType": "foreignKey",
+        "name": "PlayerMatchStat_matchId_fkey",
+        "table": "PlayerMatchStat"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure foreign key \"PlayerMatchStat_matchId_fkey\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) = 0 AS result",
+        "params": [
+          "PlayerMatchStat",
+          "PlayerMatchStat_matchId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "foreign key \"PlayerMatchStat_matchId_fkey\" on \"PlayerMatchStat\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add foreign key \"PlayerMatchStat_matchId_fkey\"",
+        "sql": "ALTER TABLE `PlayerMatchStat` ADD CONSTRAINT `PlayerMatchStat_matchId_fkey` FOREIGN KEY (`matchId`) REFERENCES `Match` (`id`) ON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify foreign key \"PlayerMatchStat_matchId_fkey\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) > 0 AS result",
+        "params": [
+          "PlayerMatchStat",
+          "PlayerMatchStat_matchId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "foreign key \"PlayerMatchStat_matchId_fkey\" on \"PlayerMatchStat\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.PlayerMatchStat.PlayerMatchStat_userId_fkey",
+    "label": "Add foreign key PlayerMatchStat_userId_fkey on PlayerMatchStat",
+    "summary": "Adds foreign key PlayerMatchStat_userId_fkey on PlayerMatchStat referencing User",
+    "operationClass": "additive",
+    "target": {
+      "id": "mysql",
+      "details": {
+        "objectType": "foreignKey",
+        "name": "PlayerMatchStat_userId_fkey",
+        "table": "PlayerMatchStat"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure foreign key \"PlayerMatchStat_userId_fkey\" is missing",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) = 0 AS result",
+        "params": [
+          "PlayerMatchStat",
+          "PlayerMatchStat_userId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "foreign key \"PlayerMatchStat_userId_fkey\" on \"PlayerMatchStat\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add foreign key \"PlayerMatchStat_userId_fkey\"",
+        "sql": "ALTER TABLE `PlayerMatchStat` ADD CONSTRAINT `PlayerMatchStat_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User` (`id`) ON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify foreign key \"PlayerMatchStat_userId_fkey\" exists",
+        "sql": "SELECT (SELECT COUNT(*) FROM information_schema.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? AND CONSTRAINT_TYPE = ?) > 0 AS result",
+        "params": [
+          "PlayerMatchStat",
+          "PlayerMatchStat_userId_fkey",
+          "FOREIGN KEY"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "foreign key \"PlayerMatchStat_userId_fkey\" on \"PlayerMatchStat\""
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,107 @@
+// use prisma-8
+
+enum Role {
+  PLAYER
+  CAPTAIN
+  ADMIN
+}
+
+enum AvailabilityStatus {
+  AVAILABLE
+  MAYBE
+  UNAVAILABLE
+}
+
+enum VenueType {
+  HOME
+  AWAY
+}
+
+model User {
+  id             String            @id @onCreate(cuid(2))
+  email          String            @unique
+  name           String
+  passwordHash   String
+  role           Role              @default(PLAYER)
+  primaryTeam    String?
+  playingRole    String?
+  battingStyle   String?
+  bowlingStyle   String?
+  createdAt      DateTime          @default(now())
+
+  availabilities Availability[]
+  stats          PlayerMatchStat[]
+}
+
+model Team {
+  id           String  @id @onCreate(cuid(2))
+  name         String  @unique
+  slug         String  @unique
+  divisionName String
+  description  String?
+  matches      Match[]
+}
+
+model Match {
+  id          String            @id @onCreate(cuid(2))
+  matchDate   DateTime
+  teamId      String
+  team        Team              @relation(fields: [teamId], references: [id])
+  opponent    String
+  venue       VenueType         @default(HOME)
+  groundName  String?
+  resultText  String?
+  matchReport String?
+  squadJson   Json?
+  published   Boolean           @default(false)
+
+  stats       PlayerMatchStat[]
+}
+
+model Availability {
+  id        String             @id @onCreate(cuid(2))
+  matchDate DateTime
+  userId    String
+  user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status    AvailabilityStatus @default(AVAILABLE)
+  note      String?
+  updatedAt DateTime           @onCreate(now()) @onUpdate(now())
+
+  @@unique([matchDate, userId])
+}
+
+model PlayerMatchStat {
+  id           String  @id @onCreate(cuid(2))
+  matchId      String
+  match        Match   @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  userId       String
+  user         User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  runsScored   Int     @default(0)
+  ballsFaced   Int     @default(0)
+  notOut       Boolean @default(false)
+  wicketsTaken Int     @default(0)
+  oversBowled  Float   @default(0)
+  runsConceded Int     @default(0)
+  catches      Int     @default(0)
+
+  @@unique([matchId, userId])
+}
+
+model EventItem {
+  id          String   @id @onCreate(cuid(2))
+  title       String
+  eventDate   DateTime
+  location    String?
+  description String?
+  createdAt   DateTime @default(now())
+}
+
+model JoinInquiry {
+  id          String   @id @onCreate(cuid(2))
+  name        String
+  email       String
+  phone       String?
+  playingRole String?
+  experience  String?
+  createdAt   DateTime @default(now())
+}
