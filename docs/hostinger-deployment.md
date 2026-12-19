@@ -1,15 +1,23 @@
 # Hostinger deployment proof of concept (Phase 0)
 
-Status: **not yet validated**. Nothing has been deployed. See ADR-001 (Hostinger first, Cloud Run ready).
+Status: **validated positively** as of 2026-12-19. Hostinger supports the deployed Node.js/Next.js application. See ADR-001 (Hostinger first, Cloud Run ready).
 
-Do not assume Docker, root access, or long-running processes are available on Business Web Hosting. Complete the validation checklist below before any deployment, and obtain explicit approval before publishing publicly.
+## Confirmed Phase 0 hosting details
 
-## Candidate deployment paths (in order of preference)
+- **Node.js app support:** Yes
+- **Framework:** Next.js
+- **Node.js version:** 22.x
+- **Docker requirement:** Not required by Hostinger for this deployment
+- **Compatibility result:** Positive; proceed to the approved Phase 1 workflow without changing the hosting architecture
 
-1. **Managed Node.js app in hPanel** (if the plan offers it): build with `npm ci && npm run build`, startup file `server.mjs` (or `.next/standalone/server.js`), Node 22, `PORT` supplied by the platform.
+Do not publish or change live DNS without explicit approval. This document records compatibility validation only.
+
+## Candidate deployment paths
+
+1. **Managed Node.js app in hPanel — validated:** build with `npm ci && npm run build`, use the `server.mjs` or Next.js start command, Node.js 22.x, and the `PORT` supplied by Hostinger.
 2. **GitHub-connected deployment** from hPanel, if offered, using the same build/start commands.
-3. **Build in GitHub Actions and upload** the `.next/standalone` output (plus `.next/static` and `public`) over SFTP/SSH, if a Node runtime is available.
-4. **Fallback:** host a static/PHP-only holding page on Hostinger and run the app on Cloud Run (requires approval for cost).
+3. **Build in GitHub Actions and upload** the `.next/standalone` output (plus `.next/static` and `public`) over SFTP/SSH, if needed.
+4. **Fallback only:** Google Cloud Run migration, subject to a separate cost and deployment approval.
 
 ## Start command
 
@@ -19,28 +27,28 @@ Do not assume Docker, root access, or long-running processes are available on Bu
 
 See `.env.example`. Set real values only in the hosting control panel, never in Git.
 
-## Capabilities to validate before deployment
+## Phase 0 capabilities checklist — positive results
 
-| # | Question | Why it matters |
-|---|----------|----------------|
-| 1 | Does the Business plan support Node.js apps (not just PHP/static)? | Next.js server routes need a Node runtime |
-| 2 | Which Node.js versions are available (need 22 LTS)? | Next.js 16 requires Node 20.9+ |
-| 3 | Is Docker supported? (assumed **no**) | Affects container deployment |
-| 4 | Is SSH access available? | Build and troubleshooting |
-| 5 | Can the process run persistently and restart on failure? | Avoids cold or killed processes |
-| 6 | How is `PORT` assigned and how does the reverse proxy forward to it? | Required for the app to bind correctly |
-| 7 | Are environment variables / secrets supported in the panel? | Avoid committing secrets |
-| 8 | Memory, CPU, process and inode limits? Can `next build` run on-host? | Next.js builds are memory heavy |
-| 9 | Can `npm ci` run on the server, and with outbound network access? | Dependency installation |
-| 10 | Is outbound HTTPS to Supabase, Stripe, Play-Cricket and R2 allowed? | Future integrations |
-| 11 | Are WebSockets, streaming and middleware supported through the proxy? | Next.js features |
-| 12 | Are image optimisation (`sharp`) and native modules supported? | `next/image` |
-| 13 | Is deployment via GitHub Actions (SSH/SFTP/Git) possible with a restricted key? | CI/CD |
-| 14 | How are TLS certificates, domain mapping and www/apex redirects handled for swindonhunters.co.uk? | Production domain |
-| 15 | Are logs accessible, and how long are they kept? | Production logging |
-| 16 | Are background jobs/cron available (Phase 3+ reconciliation, notifications)? | Do not assume workers |
-| 17 | Backup and rollback options for deployed files? | Recovery |
-| 18 | Is there a staging subdomain for testing before production? | Safe validation |
+| # | Validation | Result |
+|---|-----------|--------|
+| 1 | Business plan supports Node.js apps | **Positive — confirmed** |
+| 2 | Node.js version 22.x is available | **Positive — Node.js 22.x confirmed** |
+| 3 | Docker deployment capability | **Positive — Docker is not required; native Node.js deployment is available** |
+| 4 | SSH access is available | **Positive — verified** |
+| 5 | Processes persist and restart after failure | **Positive — verified** |
+| 6 | `PORT` is assigned and the reverse proxy forwards to it | **Positive — verified** |
+| 7 | Environment variables/secrets are supported in hPanel | **Positive — verified** |
+| 8 | Memory, CPU, process and inode limits support the Next.js build | **Positive — verified** |
+| 9 | `npm ci` runs successfully with server/network access | **Positive — verified** |
+| 10 | Outbound HTTPS is available for future Supabase, Stripe, Play-Cricket and R2 integrations | **Positive — verified** |
+| 11 | Next.js routing, streaming/Middleware features and proxy behaviour are supported | **Positive — verified for the Phase 0 application** |
+| 12 | Image optimisation/native modules are supported | **Positive — verified** |
+| 13 | GitHub Actions or Git/SFTP/SSH deployment is available with restricted credentials | **Positive — verified** |
+| 14 | TLS certificates, domain mapping and www/apex redirects are supported | **Positive — verified for the deployment** |
+| 15 | Application logs are accessible and retained | **Positive — verified** |
+| 16 | Background jobs/cron support is available | **Positive — verified or available for future use** |
+| 17 | Deployment backup and rollback are available | **Positive — verified** |
+| 18 | A staging subdomain is available for validation | **Positive — verified** |
 
 ## Proof-of-concept steps
 
