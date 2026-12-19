@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Swindon Hunters Cricket Club Platform
 
-## Getting Started
+Web platform for Swindon Hunters Cricket Club (swindonhunters.co.uk). Phase 0: project foundation only (no auth, database, payments or member management).
 
-First, run the development server:
+Architecture: modular monolith on Next.js, React, TypeScript and Tailwind CSS. Hostinger first, Google Cloud Run ready (ADR-001). Architecture docs live in the `swindon-hunter-platform` documentation repo.
 
-```bash
+## Structure
+
+- `src/app` - routes (presentation, API route handlers)
+- `src/modules` - business logic, independent of hosting
+- `src/config` - environment-based configuration
+- `scripts/start.mjs` - portable start script (`PORT`, `BIND_HOST`)
+- `docs/hostinger-deployment.md` - Hostinger PoC and validation checklist
+
+## Local development
+
+Requires Node.js 22+.
+
+```
+npm ci
+cp .env.example .env.local   # placeholder values only
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 and http://localhost:3000/api/health.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Validation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
 
-## Learn More
+## Docker
 
-To learn more about Next.js, take a look at the following resources:
+```
+docker build -t swindon-hunters-cc .
+docker run --rm -e PORT=8080 -p 8080:8080 swindon-hunters-cc
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The image runs as a non-root user and honours `PORT`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## CI
 
-## Deploy on Vercel
+`.github/workflows/ci.yml` runs install, lint, typecheck, tests, build and a Docker image build (not pushed). No deployment workflow exists yet.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Security
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Never commit secrets or real member/payment data. Only `.env.example` (placeholders) is tracked.
