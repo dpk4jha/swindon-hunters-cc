@@ -16,12 +16,50 @@ export const FOOTER_ITEMS: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-export type Team = { slug: string; name: string; division: string; summary: string };
+export type TeamMember = {
+  name: string;
+  role: string;
+  synthetic: true;
+};
+
+export type Team = {
+  slug: string;
+  name: string;
+  division: string;
+  summary: string;
+  members: TeamMember[];
+};
+
+function placeholderMembers(teamNumber: 1 | 2 | 3): TeamMember[] {
+  return Array.from({ length: 11 }, (_, index) => ({
+    name: `Team ${teamNumber} Player ${index + 1}`,
+    role: "Role to be confirmed",
+    synthetic: true,
+  }));
+}
 
 export const TEAMS: Team[] = [
-  { slug: "first-xi", name: "Swindon Hunters 1", division: "WCCL division 4", summary: "Placeholder team description." },
-  { slug: "second-xi", name: "Swindon Hunters 2", division: "WCCL division 8", summary: "Placeholder team description." },
-  { slug: "third-xi", name: "Swindon Hunters 3", division: "WCCL division 10", summary: "Placeholder team description." },
+  {
+    slug: "first-xi",
+    name: "Swindon Hunters 1",
+    division: "WCCL division 4",
+    summary: "Placeholder team description.",
+    members: placeholderMembers(1),
+  },
+  {
+    slug: "second-xi",
+    name: "Swindon Hunters 2",
+    division: "WCCL division 8",
+    summary: "Placeholder team description.",
+    members: placeholderMembers(2),
+  },
+  {
+    slug: "third-xi",
+    name: "Swindon Hunters 3",
+    division: "WCCL division 10",
+    summary: "Placeholder team description.",
+    members: placeholderMembers(3),
+  },
 ];
 
 export type NewsPost = { slug: string; title: string; date: string; summary: string; body: string[] };
