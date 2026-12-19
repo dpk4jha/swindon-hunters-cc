@@ -1,6 +1,6 @@
 # Hostinger deployment proof of concept (Phase 0)
 
-Status: **not yet validated**. Nothing has been deployed. See ADR-001 (Hostinger first, Cloud Run ready)..
+Status: **not yet validated**. Nothing has been deployed. See ADR-001 (Hostinger first, Cloud Run ready)...
 
 Do not assume Docker, root access, or long-running processes are available on Business Web Hosting. Complete the validation checklist below before any deployment, and obtain explicit approval before publishing publicly.
 
