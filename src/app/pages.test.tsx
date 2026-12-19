@@ -2,15 +2,15 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { NAV_ITEMS } from "@/content/site";
+import { NAV_ITEMS, TEAMS } from "@/content/site";
 import ContactPage from "./contact/page";
 import FixturesPage from "./fixtures/page";
 import JoinPage from "./join/page";
 import NewsPage from "./news/page";
 import PrivacyPage from "./privacy/page";
-import TeamsPage from "./teams/page";
 import sitemap from "./sitemap";
 import robots from "./robots";
+import TeamsPage from "./teams/page";
 
 afterEach(() => {
   cleanup();
@@ -34,9 +34,14 @@ describe("navigation", () => {
 });
 
 describe("public pages", () => {
-  it("lists the three teams", () => {
+  it("lists the three teams with 11 synthetic member placeholders each", () => {
     render(<TeamsPage />);
     expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(3);
+    expect(TEAMS).toHaveLength(3);
+    for (const team of TEAMS) {
+      expect(team.members).toHaveLength(11);
+      expect(team.members.every((member) => member.synthetic)).toBe(true);
+    }
   });
 
   it("lists news posts", () => {
@@ -89,5 +94,12 @@ describe("seo", () => {
 
   it("robots disallows the api", () => {
     expect(robots().rules).toMatchObject({ disallow: "/api/" });
+  });
+});
+
+describe("teams", () => {
+  it("renders the correct number of teams", () => {
+    render(<TeamsPage />);
+    expect(screen.getAllByRole("heading", { level: 2 }).length).toBe(TEAMS.length);
   });
 });

@@ -24,6 +24,23 @@ export default async function TeamPage({ params }: Props) {
   return (
     <PageContainer title={team.name} intro={team.division}>
       <p>{team.summary}</p>
+      <section aria-labelledby="squad-placeholder">
+        <h2 id="squad-placeholder" className="text-xl font-semibold">
+          Squad placeholders
+        </h2>
+        <p className="mt-1 text-sm">
+          Synthetic placeholders only. Names and details will be added after
+          approval.
+        </p>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+          {team.members.map((member) => (
+            <li key={member.name} className="rounded border border-slate-200 p-3">
+              <p className="font-medium">{member.name}</p>
+              <p className="text-sm">{member.role}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
       <p>
         <Link href="/fixtures" className="underline">
           View fixtures and results
