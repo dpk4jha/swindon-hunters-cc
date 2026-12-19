@@ -51,6 +51,27 @@ See `.env.example`. Set real values only in the hosting control panel, never in 
 5. Restart the app and check it recovers; record memory use.
 6. Record the outcome in the decision register and update ADR-001.
 
+## Rollback
+
+1. Before each deployment, note the current known-good Git commit (or keep the previous build archive).
+2. To roll back, redeploy that commit (or restore the archive) in hPanel and restart the app.
+3. Re-check `GET /api/health` and the homepage after the restart.
+4. Never change live DNS for the cutover or rollback without an approved plan; test on the staging subdomain first.
+
+## Phase 0 verification commands
+
+```
+npm ci
+npm run lint
+npx tsc --noEmit
+npm test -- --run
+npm run build
+docker build -t swindon-hunters:phase0 .
+docker run --rm -e PORT=8080 -p 8080:8080 swindon-hunters:phase0
+```
+
+Then request `http://localhost:8080/api/health`. Database and auth connectivity checks are deferred until the provider decision (Supabase is provisional) and safe credential setup.
+
 ## Portability
 
 The same build runs on Cloud Run via the `Dockerfile`; only hosting configuration (this document, deployment workflows) is provider-specific. Application code has no Hostinger or GCP dependencies.
