@@ -1,24 +1,19 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { loadConfig } from "@/config/env";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
+
+const { siteName } = loadConfig();
 
 export const metadata: Metadata = {
-  title: "Swindon Hunters CC | WCCL Cricket Club",
-  description:
-    "1st XI, 2nd XI, and 3rd XI fixtures, player stats, availability, and team selection for Swindon Hunters Cricket Club.",
+  title: siteName,
+  description: `Welcome to ${siteName}.`,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-GB">
-      <body className="min-h-screen bg-slate-50 text-slate-900 antialiased">
-        <Navbar />
-        <main className="max-w-6xl mx-auto px-4 py-8">{children}</main>
-      </body>
+      <body className="min-h-screen antialiased">{children}</body>
     </html>
   );
 }
