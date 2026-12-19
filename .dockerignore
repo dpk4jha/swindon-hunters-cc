@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+coverage
+.git
+.github
+.agents
+.cursor
+.env
+.env.*
+!.env.example
+*.log
+Dockerfile
+.dockerignore
+docs
+README.md
